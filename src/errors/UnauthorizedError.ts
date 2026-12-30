@@ -1,4 +1,4 @@
-import HttpError from './HttpError'
+import HttpError from '#src/errors/HttpError.js'
 
 export default class UnauthorizedError extends HttpError {
   static readonly STATUS_CODE = 401;

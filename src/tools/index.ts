@@ -1,6 +1,6 @@
-import Logger from "./log";
-import Requester from "./Requester";
-import Subject from "./Subject";
+import Logger from "#src/tools/log.js";
+import Requester from "#src/tools/Requester.js";
+import Subject from "#src/tools/Subject.js";
 
 export {
   Logger,

@@ -1,11 +1,11 @@
-import Collection from "./Collection";
-import Database from "./Database";
-import MongoCollection from "./MongoCollection";
-import MongoDatabase from "./MongoDatabase";
+import Collection from "#src/databases/Collection.js";
+import Database from "#src/databases/Database.js";
+import MongoCollection from "#src/databases/MongoCollection.js";
+import MongoDatabase from "#src/databases/MongoDatabase.js";
 
 export {
-  Collection,
-  Database,
+  type Collection,
+  type Database,
   MongoCollection,
   MongoDatabase,
 }

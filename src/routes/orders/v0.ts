@@ -1,16 +1,16 @@
-// import { Application } from 'express'
+// import { Router } from 'express'
 // import Joi from 'joi';
 
-// import { AuthController, StationTradingController, ValidationController } from 'src/controllers'
+// import { AuthController, StationTradingController, ValidationController } from '#src/controllers/index'
 
 // export default function (
-//   app: Application,
+//   router: Router,
 //   authController: AuthController,
 //   stationTradingController: StationTradingController,
 //   validationController: ValidationController,
 // ) {
-//   app.get(
-//     '/v0/orders',
+//   router.get(
+//     '/orders',
 //     authController.validateAuth(),
 //     validationController.validate({
 //       query: Joi.object({

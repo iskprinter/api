@@ -1,15 +1,15 @@
-import { Application } from 'express'
+import { Router } from 'express'
 import Joi from 'joi';
 
-import { StationTradingController, ValidationController } from 'src/controllers'
+import { StationTradingController, ValidationController } from '#src/controllers/index.js'
 
 export default function (
-  app: Application,
+  router: Router,
   stationTradingController: StationTradingController,
   validationController: ValidationController,
 ) {
-  app.get(
-    '/v0/systems',
+  router.get(
+    '/systems',
     validationController.validate({
       query: Joi.object({
         // 'constellation-id': Joi.number(),

@@ -1,12 +1,14 @@
-import { Application } from 'express';
-import { AuthController, StationTradingController, ValidationController } from 'src/controllers';
-import v0 from './v0';
+import { Router } from 'express';
+import { AuthController, StationTradingController, ValidationController } from '#src/controllers/index.js';
+import v0 from '#src/routes/structures/v0.js';
 
 export default function (
-  app: Application,
+  router: Router,
   authController: AuthController,
   stationTradingController: StationTradingController,
   validationController: ValidationController,
 ) {
-  v0(app, authController, stationTradingController, validationController);
+  const v0Router = Router();
+  v0(v0Router, authController, stationTradingController, validationController);
+  router.use('/v0', v0Router);
 }

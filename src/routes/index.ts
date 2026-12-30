@@ -1,39 +1,34 @@
-import { Application } from 'express';
+import { Router } from 'express';
 
 import {
   AuthController,
-  HealthcheckController,
   ProfileController,
   StationTradingController,
-} from 'src/controllers';
-import ValidationController from 'src/controllers/ValidationController';
-import loadCharacterRoutes from 'src/routes/characters';
-import loadConstellationRoutes from 'src/routes/constellations';
-import loadRecommendedTradesRoutes from 'src/routes/recommended-trades';
-// import loadOrderRoutes from 'src/routes/orders';
-import loadRegionRoutes from 'src/routes/regions';
-import loadStationRoutes from 'src/routes/stations';
-import loadStructureRoutes from 'src/routes/structures';
-import loadSystemRoutes from 'src/routes/systems';
-import loadTokenRoutes from 'src/routes/tokens';
+} from '#src/controllers/index.js';
+import { ValidationController } from '#src/controllers/index.js';
+import loadCharacterRoutes from '#src/routes/characters/index.js';
+import loadConstellationRoutes from '#src/routes/constellations/index.js';
+import loadRecommendedTradesRoutes from '#src/routes/recommended-trades/index.js';
+import loadRegionRoutes from '#src/routes/regions/index.js';
+import loadStationRoutes from '#src/routes/stations/index.js';
+import loadStructureRoutes from '#src/routes/structures/index.js';
+import loadSystemRoutes from '#src/routes/systems/index.js';
+import loadTokenRoutes from '#src/routes/tokens/index.js';
 
 export default function (
-  app: Application,
+  router: Router,
   authController: AuthController,
-  healthcheckController: HealthcheckController,
   profileController: ProfileController,
   validationController: ValidationController,
   stationTradingController: StationTradingController,
 ) {
-  app.get('/', healthcheckController.announceHealth());
-
-  loadCharacterRoutes(app, authController, profileController, stationTradingController, validationController);
-  loadConstellationRoutes(app, stationTradingController, validationController);
-  loadRecommendedTradesRoutes(app, authController, stationTradingController, validationController);
-  // loadOrderRoutes(app, authController, stationTradingController, validationController);
-  loadRegionRoutes(app, stationTradingController, validationController);
-  loadStationRoutes(app, stationTradingController, validationController);
-  loadStructureRoutes(app, authController, stationTradingController, validationController);
-  loadSystemRoutes(app, stationTradingController, validationController);
-  loadTokenRoutes(app, authController);
+  loadCharacterRoutes(router, authController, profileController, stationTradingController, validationController);
+  loadConstellationRoutes(router, stationTradingController, validationController);
+  loadRecommendedTradesRoutes(router, authController, stationTradingController, validationController);
+  // loadOrderRoutes(router, authController, stationTradingController, validationController);
+  loadRegionRoutes(router, stationTradingController, validationController);
+  loadStationRoutes(router, stationTradingController, validationController);
+  loadStructureRoutes(router, authController, stationTradingController, validationController);
+  loadSystemRoutes(router, stationTradingController, validationController);
+  loadTokenRoutes(router, authController);
 }

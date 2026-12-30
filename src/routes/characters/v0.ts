@@ -1,4 +1,4 @@
-import { Application } from 'express'
+import { Router } from 'express'
 import Joi from 'joi';
 
 import {
@@ -6,22 +6,22 @@ import {
   ProfileController,
   StationTradingController,
   ValidationController
-} from 'src/controllers'
+} from '#src/controllers/index.js'
 
 export default function (
-  app: Application,
+  router: Router,
   authController: AuthController,
   profileController: ProfileController,
   stationTradingController: StationTradingController,
   validationController: ValidationController,
 ) {
-  app.get(
-    '/v0/characters',
+  router.get(
+    '/characters',
     authController.validateAuth(),
     stationTradingController.getCharacters(),
   );
-  app.get(
-    '/v0/characters/:characterId/orders',
+  router.get(
+    '/characters/:characterId/orders',
     validationController.validate({
       params: Joi.object({
         characterId: Joi.number().required(),
@@ -30,8 +30,8 @@ export default function (
     authController.validateAuth(),
     stationTradingController.getCharactersOrders(),
   );
-  app.get(
-    '/v0/characters/:characterId/portrait',
+  router.get(
+    '/characters/:characterId/portrait',
     validationController.validate({
       params: Joi.object({
         characterId: Joi.number().required(),
@@ -39,8 +39,8 @@ export default function (
     }),
     profileController.getCharacterPortrait(),
   );
-  app.get(
-    '/v0/characters/:characterId/trades',
+  router.get(
+    '/characters/:characterId/trades',
     validationController.validate({
       params: Joi.object({
         characterId: Joi.number().required(),

@@ -18,7 +18,7 @@ export default class Subject<T> {
       observer.error = (err) => { throw err };
     }
     if (!observer.complete) {
-      // eslint-disable-next-line @typescript-eslint/no-empty-function
+       
       observer.complete = () => {};
     }
     return this.notify(observer);

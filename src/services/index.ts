@@ -2,19 +2,14 @@ import {
   RandomTradeStrategy,
   TradeRecommender,
   TradeRecommenderStrategy,
-} from "./TradeRecommender";
-import EsiService from "./EsiService";
-import AuthService from "./AuthService";
-// import DataProxy from "./DataProxy";
-import ValidationController from "../controllers/ValidationController";
+} from "#src/services/trade-recommender/index.js";
+import EsiService from "#src/services/esi-service.js";
+import AuthService from "#src/services/auth-service.js";
 
 export {
-  // AnyMarketableTypeStrategy,
-  // DataProxy,
   AuthService,
   EsiService,
   RandomTradeStrategy,
   TradeRecommender,
-  TradeRecommenderStrategy,
-  ValidationController,
+  type TradeRecommenderStrategy,
 }

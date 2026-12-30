@@ -1,16 +1,18 @@
-import { Application } from 'express'
+import { Router } from 'express'
 import Joi from 'joi';
 
-import { AuthController } from 'src/controllers'
-import { ValidationController } from 'src/services';
+import {
+  AuthController,
+  ValidationController,
+} from '#src/controllers/index.js'
 
 export default function (
-  app: Application,
+  router: Router,
   authController: AuthController
 ) {
   const validator = new ValidationController();
-  app.delete(
-    '/v0/tokens',
+  router.delete(
+    '/tokens',
     validator.validate({
       headers: Joi.object({
         authorization: Joi.string().required(),
@@ -18,8 +20,8 @@ export default function (
     }),
     authController.deleteTokens()
   );
-  app.post(
-    '/v0/tokens',
+  router.post(
+    '/tokens',
     validator.validate({
       body: Joi.object({
         proofType: Joi.string().required(),

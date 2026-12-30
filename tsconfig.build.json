@@ -1,0 +1,11 @@
+{
+    "compilerOptions": {
+        "types": [
+            "node"
+        ]
+    },
+    "exclude": [
+        "src/**/*.spec.ts"
+    ],
+    "extends": "./tsconfig.json"
+}

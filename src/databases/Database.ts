@@ -1,4 +1,4 @@
-import Collection from './Collection';
+import Collection from '#src/databases/Collection.js';
 
 export default interface Database {
   connect(): Promise<Database>;

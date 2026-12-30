@@ -1,10 +1,12 @@
-import { Application } from 'express';
-import { AuthController } from 'src/controllers';
-import v0 from './v0';
+import { Router } from 'express';
+import { AuthController } from '#src/controllers/index.js';
+import v0 from '#src/routes/tokens/v0.js';
 
 export default function (
-  app: Application,
+  router: Router,
   authController: AuthController
 ) {
-  v0(app, authController);
+  const v0Router = Router();
+  v0(v0Router, authController);
+  router.use('/v0', v0Router);
 }
