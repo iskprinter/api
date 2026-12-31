@@ -19,7 +19,7 @@ import startServer from '#src/bin/startServer.js';
 import { MongoDatabase } from '#src/databases/index.js';
 import loadRoutes from '#src/routes/index.js';
 import { HttpError } from '#src/errors/index.js';
-import log from '#src/tools/log.js';
+import log, { redactionConfig } from '#src/tools/log.js';
 import {
   Character,
   Constellation,
@@ -66,7 +66,9 @@ async function main(): Promise<void> {
   }));
 
   // Enable pino logging
-  const logger = pinoHttp();
+  const logger = pinoHttp({
+    ...redactionConfig,
+  });
   app.use(logger);
 
   // Enable body parsing

@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises';
+
 import { AxiosError } from 'axios';
 import * as jose from 'jose';
 import env from 'env-var';
@@ -7,7 +9,7 @@ import { Token } from '#src/models/index.js'
 import { UnauthorizedError } from '#src/errors/index.js'
 import ForbiddenError from '#src/errors/ForbiddenError.js';
 import log from '#src/tools/log.js';
-import requester from '#src/tools/Requester';
+import requester from '#src/tools/Requester.js';
 
 const JWT_ALG = 'ML-DSA-65';
 
@@ -48,7 +50,6 @@ export default class AuthService {
             throw new UnauthorizedError()
           }
         }
-        log.error(err);
         throw err;
       }
     })()
@@ -111,11 +112,11 @@ export default class AuthService {
       } catch (err) {
         if (err instanceof AxiosError) {
           if (err.response?.status === 400 && err.response.data.error === 'invalid_grant') {
-            log.error(err);
+            log.error(err.toJSON());
             throw new ForbiddenError('The Eve API rejected the refresh token.')
           }
         }
-        throw err
+        throw err;
       }
     })();
     const {

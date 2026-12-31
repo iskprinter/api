@@ -337,7 +337,7 @@ export default class EsiService {
     };
 
     if (!this._requestDataHasExpired(priorRequest)) {
-      log.info(`Data for requestId ${requestId} has not expired yet.`);
+      log.debug(`Data for requestId ${requestId} has not expired yet.`);
       return priorRequest.response as AxiosResponse<T>;
     }
 
