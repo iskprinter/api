@@ -35,10 +35,16 @@ jobs:
                   sh -c 'echo "$(id -u node):$(id -g node)"'
           )"
           npm_cache_path="${RUNNER_TEMP:-/tmp}/npm-cache"
-          mkdir -p "${npm_cache_path}"
+          mkdir -p \
+              "${npm_cache_path}" \
+              coverage \
+              dist \
+              node_modules
           sudo chown -R "${node_user}" \
               "${npm_cache_path}" \
-              "${GITHUB_WORKSPACE}"
+              coverage \
+              dist \
+              node_modules
           docker run \
             --env CI=true \
             --env NPM_CONFIG_CACHE=/npm-cache \
