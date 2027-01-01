@@ -1,4 +1,4 @@
-import HttpError from './HttpError'
+import HttpError from '#src/errors/HttpError.js'
 
 export default class ServiceUnavailableError extends HttpError {
   static readonly STATUS_CODE = 503;

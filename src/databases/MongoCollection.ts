@@ -1,10 +1,9 @@
-import mongodb, { Document, OptionalId } from 'mongodb';
-import Collection from './Collection';
-import log from 'src/tools/log';
+import { Collection as MongoDbCollection, Document, OptionalId } from 'mongodb';
+import Collection from '#src/databases/Collection.js';
 
 export default class MongoCollection<T extends object> implements Collection<T> {
 
-  constructor(public collection: mongodb.Collection) { }
+  constructor(public collection: MongoDbCollection<Document>) { }
 
   async aggregate(pipeline: Array<object>): Promise<Array<T>> {
     const results = await this.collection.aggregate(pipeline).toArray();

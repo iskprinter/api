@@ -14,7 +14,7 @@ export default {
   // cacheDirectory: "/private/var/folders/20/n7p0tm_s77l8kty7_d7n54540000gn/T/jest_dx",
 
   // Automatically clear mock calls and instances between every test
-  clearMocks: true,
+  // clearMocks: true,
 
   // Indicates whether the coverage information should be collected while executing the test
   // collectCoverage: false,
@@ -36,10 +36,10 @@ export default {
   // A list of reporter names that Jest uses when writing coverage reports
   coverageReporters: [
     "cobertura",
-  //   "json",
+    //   "json",
     "text",
-  //   "lcov",
-  //   "clover"
+    //   "lcov",
+    //   "clover"
   ],
 
   // An object that configures minimum threshold enforcement for coverage results
@@ -83,7 +83,8 @@ export default {
 
   // A map from regular expressions to module names or to arrays of module names that allow to stub out resources with a single module
   'moduleNameMapper': {
-    'src/(.*)': '<rootDir>/src/$1'
+    '^(\\.{1,2}/.*)\\.js$': '$1',
+    '^#src/(.*)\\.js$': '<rootDir>/src/$1',
   },
   // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
   // modulePathIgnorePatterns: [],
@@ -95,7 +96,7 @@ export default {
   // notifyMode: "failure-change",
 
   // A preset that is used as a base for Jest's configuration
-  preset: 'ts-jest',
+  preset: 'ts-jest/presets/default-esm',
 
   // Run tests from one or more projects
   // projects: undefined,
@@ -104,7 +105,7 @@ export default {
   // reporters: undefined,
 
   // Automatically reset mock state between every test
-  // resetMocks: false,
+  resetMocks: true,
 
   // Reset the module registry before running each individual test
   // resetModules: false,
@@ -174,9 +175,9 @@ export default {
   // timers: "real",
 
   // A map from regular expressions to paths to transformers
-  'transform': {
-    '^.+\\.tsx?$': 'ts-jest'
-  },
+  // 'transform': {
+  //   '^.+\\.tsx?$': 'ts-jest'
+  // },
 
   // An array of regexp pattern strings that are matched against all source file paths, matched files will skip transformation
   // transformIgnorePatterns: [

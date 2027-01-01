@@ -1,42 +1,53 @@
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import url from 'node:url';
+
 import cors from 'cors';
 import env from 'env-var';
-import express, { Request, Response, NextFunction } from 'express';
-import loggerFactory from 'pino-http';
+import
+express,
+{
+  NextFunction,
+  Request,
+  Response,
+  Router,
+}
+  from 'express';
+import { pinoHttp } from 'pino-http';
 
-import startServer from 'src/bin/startServer';
-import { MongoDatabase } from 'src/databases';
-import loadRoutes from 'src/routes/index';
-import { HttpError } from 'src/errors';
-import log from 'src/tools/log';
+import startServer from '#src/bin/startServer.js';
+import { MongoDatabase } from '#src/databases/index.js';
+import loadRoutes from '#src/routes/index.js';
+import { HttpError } from '#src/errors/index.js';
+import log, { redactionConfig } from '#src/tools/log.js';
 import {
-  CharacterData,
-  ConstellationData,
-  EsiRequestData,
-  MarketGroupData,
-  OrderData,
-  RecommendedTradeData,
-  RegionData,
-  StationData,
-  SystemData,
-  TokenData,
-  TransactionData,
-  TypeData
-} from 'src/models';
+  Character,
+  Constellation,
+  EsiRequest,
+  MarketGroup,
+  Order,
+  RecommendedTrade,
+  Region,
+  Station,
+  System,
+  Token,
+  Transaction,
+  Type
+} from '#src/models/index.js';
 import {
   AuthService,
   // DataProxy,
   EsiService,
   TradeRecommender
-} from 'src/services';
+} from '#src/services/index.js';
 import {
   AuthController,
   HealthcheckController,
   ProfileController,
   StationTradingController
-} from './controllers';
-import StructureData from './models/StructureData';
-import ValidationController from './controllers/ValidationController';
-import recommendedTrades from './routes/recommended-trades';
+} from '#src/controllers/index.js';
+import { Structure } from '#src/models/index.js';
+import { ValidationController } from '#src/controllers/index.js';
 
 async function main(): Promise<void> {
 
@@ -46,10 +57,18 @@ async function main(): Promise<void> {
   const app = express()
 
   // Enable CORS
-  app.use(cors({ origin: env.get('FRONTEND_URLS').required().asString().split(",") }));
+  app.use(cors({
+    origin: env.get('FRONTEND_URLS')
+      .required()
+      .asString()
+      .split(',')
+      .map((s) => s.trim()),
+  }));
 
   // Enable pino logging
-  const logger = loggerFactory();
+  const logger = pinoHttp({
+    ...redactionConfig,
+  });
   app.use(logger);
 
   // Enable body parsing
@@ -57,19 +76,19 @@ async function main(): Promise<void> {
   app.use(express.urlencoded({ extended: false }));
 
   // Load Collections
-  const charactersCollection = database.getCollection<CharacterData>('characters');
-  const constellationsCollection = database.getCollection<ConstellationData>('constellations');
-  const esiRequestCollection = database.getCollection<EsiRequestData>('esiRequests');
-  const groupsCollection = database.getCollection<MarketGroupData>('marketGroups');
-  const ordersCollection = database.getCollection<OrderData>('orders');
-  const recommendedTradesCollection = database.getCollection<RecommendedTradeData>('recommendedTrades');
-  const regionsCollection = database.getCollection<RegionData>('regions');
-  const stationsCollection = database.getCollection<StationData>('stations');
-  const structuresCollection = database.getCollection<StructureData>('structures');
-  const systemsCollection = database.getCollection<SystemData>('systems');
-  const typesCollection = database.getCollection<TypeData>('types');
-  const tokensCollection = database.getCollection<TokenData>('tokens');
-  const transactionsCollection = database.getCollection<TransactionData>('transactions');
+  const charactersCollection = database.getCollection<Character>('characters');
+  const constellationsCollection = database.getCollection<Constellation>('constellations');
+  const esiRequestCollection = database.getCollection<EsiRequest>('esiRequests');
+  const groupsCollection = database.getCollection<MarketGroup>('marketGroups');
+  const ordersCollection = database.getCollection<Order>('orders');
+  const recommendedTradesCollection = database.getCollection<RecommendedTrade>('recommendedTrades');
+  const regionsCollection = database.getCollection<Region>('regions');
+  const stationsCollection = database.getCollection<Station>('stations');
+  const structuresCollection = database.getCollection<Structure>('structures');
+  const systemsCollection = database.getCollection<System>('systems');
+  const typesCollection = database.getCollection<Type>('types');
+  const tokensCollection = database.getCollection<Token>('tokens');
+  const transactionsCollection = database.getCollection<Transaction>('transactions');
 
   // Create indexes, if necessary
   await Promise.all([
@@ -119,20 +138,19 @@ async function main(): Promise<void> {
     tradeRecommender,
   );
 
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    log.info(req);
-    return next();
-  });
+  app.get('/readyz', healthcheckController.announceHealth());
+  app.get('/livez', healthcheckController.announceHealth());
 
   // Load the application routes
+  const apiRouter = Router();
   loadRoutes(
-    app,
+    apiRouter,
     authController,
-    healthcheckController,
     profileController,
     validationController,
     stationTradingController,
   );
+  app.use('/api', apiRouter);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   app.use((err: any, req: Request, res: Response, next: NextFunction): void => {
@@ -155,13 +173,22 @@ async function main(): Promise<void> {
   });
 
   startServer(app);
-
 }
 
-// TODO Google the correct pattern here
-if (require.main === module) {
-  main().catch((err) => {
-    log.error(err);
-    process.exit(1);
-  })
+if (process.argv[1] !== undefined) {
+  const [importPath, firstArgPath] = await Promise.all([
+    fs.realpath(url.fileURLToPath(import.meta.url)),
+    fs.realpath(path.resolve(process.argv[1])),
+  ]);
+  const isMain =
+    process.argv[1] !== undefined &&
+    importPath === firstArgPath;
+  if (isMain) {
+    try {
+      await main();
+    } catch (err) {
+      log.error(err);
+      process.exit(1);
+    }
+  }
 }

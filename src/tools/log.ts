@@ -1,3 +1,14 @@
-import pino from 'pino';
+import { pino } from 'pino';
 
-export default pino();
+export const redactionConfig = {
+  redact: {
+    paths: [
+      'req.headers.authorization',
+    ],
+    censor: '[REDACTED]',
+  },
+}
+
+export default pino({
+  ...redactionConfig
+});

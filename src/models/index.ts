@@ -1,66 +1,41 @@
-// import Character from './Character';
-import { CharacterData, CharacterSkills } from './CharacterData';
-import CharacterLocationData from './CharacterLocationData';
-// import Constellation from './Constellation';
-import ConstellationData from './ConstellationData';
-import RecommendedTrade from './RecommendedTrade';
-import RecommendedTradeData from './RecommendedTradeData';
-import EsiRequest from './EsiRequest';
-import EsiRequestData from './EsiRequestData';
-// import Group from './Group';
-import MarketGroupData from './MarketGroupData';
-import MarketSummary from './MarketSummary';
-// import Order from './Order';
-import OrderData from './OrderData';
-// import Region from './Region';
-import RegionData from './RegionData';
-// import Station from './Station';
-import SkillData from './SkillData';
-import StationData from './StationData';
-// import Structure from './Structure';
-import StructureData from './StructureData';
-// import System from './System';
-import SystemData from './SystemData';
-import Token from './Token';
-import TokenData from './TokenData';
-// import Type from './Type';
-import Trade from './Trade';
-import TradeData from './TradeData';
-import Transaction from './Transaction';
-import TransactionData from './TransactionData';
-import TypeData from './TypeData';
+import {
+  Character,
+  CharacterSkills,
+} from '#src/models/character.js';
+import CharacterLocation from '#src/models/character-location.js';
+import Constellation from '#src/models/constellation.js';
+import EsiRequest from '#src/models/esi-request.js';
+import MarketGroup from '#src/models/market-group.js';
+import MarketSummary from '#src/models/market-summary.js';
+import Order from '#src/models/order.js';
+import RecommendedTrade from '#src/models/recommended-trade.js';
+import Region from '#src/models/region.js';
+import Skill from '#src/models/skill.js';
+import Station from '#src/models/station.js';
+import Structure from '#src/models/structure.js';
+import System from '#src/models/system.js';
+import Token from '#src/models/token.js';
+import Trade from '#src/models/trade.js';
+import Transaction from '#src/models/transaction.js';
+import Type from '#src/models/type.js';
 
 export {
-  // Character,
-  CharacterData,
-  CharacterLocationData,
-  CharacterSkills,
-  // Constellation,
-  ConstellationData,
+  type Character,
+  type CharacterLocation,
+  type CharacterSkills,
+  type Constellation,
+  type EsiRequest,
+  type MarketGroup,
+  type MarketSummary,
+  type Order,
   RecommendedTrade,
-  RecommendedTradeData,
-  EsiRequest,
-  EsiRequestData,
-  // MarketGroup,
-  MarketGroupData,
-  MarketSummary,
-  // Order,
-  OrderData,
-  // Region,
-  RegionData,
-  // Station,
-  SkillData,
-  StationData,
-  // Structure,
-  StructureData,
-  // System,
-  SystemData,
-  Token,
-  TokenData,
-  Trade,
-  TradeData,
-  Transaction,
-  TransactionData,
-  // Type,
-  TypeData,
+  type Region,
+  type Skill,
+  type Station,
+  type Structure,
+  type System,
+  type Token,
+  type Trade,
+  type Transaction,
+  type Type,
 };

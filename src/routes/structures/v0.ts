@@ -1,16 +1,16 @@
-import { Application } from 'express'
+import { Router } from 'express'
 import Joi from 'joi';
 
-import { AuthController, StationTradingController, ValidationController } from 'src/controllers'
+import { AuthController, StationTradingController, ValidationController } from '#src/controllers/index.js'
 
 export default function (
-  app: Application,
+  router: Router,
   authController: AuthController,
   stationTradingController: StationTradingController,
   validationController: ValidationController,
 ) {
-  app.get(
-    '/v0/structures',
+  router.get(
+    '/structures',
     authController.validateAuth(),
     validationController.validate({
       query: Joi.object({
@@ -23,8 +23,8 @@ export default function (
     stationTradingController.getStructures(),
     // stationTradingController.updateStructures(),
   );
-  app.get(
-    '/v0/structures/:structureId',
+  router.get(
+    '/structures/:structureId',
     validationController.validate({
       params: Joi.object({
         'structureId': Joi.number().required(),

@@ -1,16 +1,15 @@
-import express, { Application, Router } from 'express'
+import { Router } from 'express'
 import Joi from 'joi';
 
-import { StationTradingController, ValidationController } from 'src/controllers'
+import { StationTradingController, ValidationController } from '#src/controllers/index.js'
 
 export default function (
-  app: Application,
+  router: Router,
   stationTradingController: StationTradingController,
   validationController: ValidationController,
-): Router {
-  const router = express.Router()
-  app.get(
-    '/v0/regions',
+) {
+  router.get(
+    '/regions',
     validationController.validate({
       query: Joi.object({
         'system-id': Joi.number(),
@@ -18,5 +17,4 @@ export default function (
     }),
     stationTradingController.getRegions(),
   );
-  return router;
 }
